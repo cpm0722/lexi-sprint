@@ -1,0 +1,13 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+.env
+.env.*
+frontend/node_modules/
+frontend/dist/
+frontend/package-lock.json
+infra/terraform/.terraform/

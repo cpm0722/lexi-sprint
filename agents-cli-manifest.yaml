@@ -1,0 +1,9 @@
+# Google Agents CLI (agents-cli v1.17.0) Project Manifest
+name: lexisprint-agent
+description: Domain-specific 10-minute daily English vocabulary and reading comprehension learning agent
+language: python
+framework: google-adk
+deployment_target: cloud_run
+agent_directory: agents
+root_agent_name: root_agent
+region: us-central1

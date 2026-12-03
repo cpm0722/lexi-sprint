@@ -1,0 +1,1 @@
+"""LexiSprint FastAPI backend package."""

@@ -1,0 +1,8 @@
+project_id      = "<YOUR_GCP_PROJECT_ID>"
+region          = "us-central1"
+service_name    = "lexisprint-agent"
+container_image = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/lexisprint-containers/lexisprint-agent:latest"
+use_vertexai    = true
+fast_model_name = "gemini-3.8-flash"
+reasoning_model_name = "gemini-4-neon"
+enable_cloud_dlp = false
