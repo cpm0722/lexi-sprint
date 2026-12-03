@@ -8,12 +8,12 @@ Routes each agent task to the optimal Gemini model tier:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from backend.config.settings import get_settings
 
 
-class ModelTier(str, Enum):
+class ModelTier(StrEnum):
     """Model complexity tier used for Strategic Model Routing."""
 
     FAST = "fast"
