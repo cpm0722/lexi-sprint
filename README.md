@@ -140,8 +140,22 @@ export SERVICE_URL=$(gcloud run services describe lexisprint-agent \
 curl -sS -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
   "${SERVICE_URL}/api/health"
 
-# 8. Open the deployed Web UI locally via authenticated Cloud Run proxy (http://127.0.0.1:8080)
+# 8. Access the deployed Web UI
+# Option 8a: Local authenticated proxy (http://127.0.0.1:8080)
 gcloud run services proxy lexisprint-agent --region="$REGION" --project="$PROJECT_ID"
+
+# Option 8b: Direct browser access via Identity-Aware Proxy (IAP, Google Sign-In)
+gcloud services enable iap.googleapis.com --project="$PROJECT_ID"
+agents-cli deploy -d cloud_run --project "$PROJECT_ID" --iap --env-vars APP_ENV=production
+
+# Grant IAP access to permitted Google accounts (must belong to an org-allowed domain if Domain Restricted Sharing is enabled)
+gcloud iap web add-iam-policy-binding \
+  --resource-type=cloud-run \
+  --service=lexisprint-agent \
+  --region="$REGION" \
+  --project="$PROJECT_ID" \
+  --member="user:<YOUR_ALLOWED_USER_EMAIL>" \
+  --role="roles/iap.httpsResourceAccessor"
 
 # 9. (Optional) Provision single-project observability (Cloud Trace & Logging)
 agents-cli infra single-project
